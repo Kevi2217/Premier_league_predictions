@@ -1,0 +1,14 @@
+pyproject.toml
+src/plpred/__init__.py
+src/plpred/__main__.py
+src/plpred/cli.py
+src/plpred/data.py
+src/plpred/validate.py
+src/plpred.egg-info/PKG-INFO
+src/plpred.egg-info/SOURCES.txt
+src/plpred.egg-info/dependency_links.txt
+src/plpred.egg-info/entry_points.txt
+src/plpred.egg-info/requires.txt
+src/plpred.egg-info/top_level.txt
+tests/test_data.py
+tests/test_validate.py
