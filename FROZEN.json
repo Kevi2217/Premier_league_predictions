@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "half_life_days": 240.0,
+    "ridge": 10.0,
+    "promoted_shift": 0.3,
+    "bet_threshold": 0.05,
+    "bootstrap_resamples": 10000,
+    "seed": 20261228,
+    "burn_in_seasons": [
+      "2020/21",
+      "2021/22"
+    ],
+    "validation_seasons": [
+      "2022/23",
+      "2023/24"
+    ],
+    "test_seasons": [
+      "2024/25",
+      "2025/26"
+    ]
+  },
+  "sha256": "b79bb1c79b287f645e6d591b8fca29dd82c830432d8499e9b839f7aa6865ea28"
+}
