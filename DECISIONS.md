@@ -21,3 +21,11 @@
 11. **Rho is 0 when no training match has a low score**, since the data then say nothing about it.
 12. **The tuning grid is a constant in code**; `config.toml` holds only the chosen values.
 13. **The Rust engine is started during phase 3**, because it touches no shared files. It is gated in phase 7.
+14. **Chosen settings: half-life 240 days, ridge 10, promoted shift 0.3.** Ridge was extended once, to
+    30, which was worse. Promoted shift won at the edge of its grid; R3.3 does not extend that axis,
+    so it was left alone.
+15. **The betting rule stays at 5%** although it lost 14% on validation. It was fixed in advance.
+16. **`validation` and `test` always use the reference model in `model.py`.** The optimised Python of
+    phase 6 is used for tuning and benchmarks only, so it cannot alter the frozen results.
+17. **If a test forecast is infeasible or does not converge**, the test counts as failed and is
+    reported as such. Settings will not be changed to make it pass.

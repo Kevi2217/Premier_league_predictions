@@ -1,0 +1,23 @@
+{
+  "winner": {
+    "half_life_days": 240.0,
+    "ridge": 10.0,
+    "promoted_shift": 0.3
+  },
+  "log_loss": 0.9606327273538242,
+  "seasons": [
+    "2022/23",
+    "2023/24"
+  ],
+  "settings_tried": 48,
+  "settings_infeasible": 0,
+  "extensions": {
+    "half_life_days": [],
+    "ridge": [
+      30.0
+    ]
+  },
+  "winner_on_edge": [
+    "promoted_shift"
+  ]
+}
