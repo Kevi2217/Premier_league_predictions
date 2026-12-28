@@ -29,3 +29,16 @@
     phase 6 is used for tuning and benchmarks only, so it cannot alter the frozen results.
 17. **If a test forecast is infeasible or does not converge**, the test counts as failed and is
     reported as such. Settings will not be changed to make it pass.
+18. **Warm starts are only valid at ordinary half-lives.** With half-lives of about 10 days or less,
+    all training weights can be tiny and the previous solution may already pass the absolute 1e-8
+    gradient test, so the optimised Python can stop early, and the Rust engine shares the design.
+    Tuning cannot go below 30 days, and agreement there is within 1e-8.
+19. **`benchmark` is not part of `all`**, because timings are not reproducible.
+20. **Line-search tolerance in the optimised engines.** Review found that the Rust engine could report
+    a false "no convergence" when large terms cancel to a loss near zero. Rust and `fast.py` were
+    fixed. `model.py` has the same formula but was left alone: it never failed, and every fit behind
+    the test results passed the gradient test, so there was no reason to touch the frozen path.
+21. **Tuning files were regenerated once with the optimised model.** Log losses moved by less than
+    1e-12; the winner and the frozen settings are the same.
+22. **Phases 5 to 7 share one commit.** The README, optimised Python, Rust engine and benchmark were
+    built in overlapping steps and refer to each other, so separate commits would not each have worked.

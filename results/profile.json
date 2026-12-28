@@ -18,186 +18,186 @@
   },
   "timings": {
     "reference": {
-      "median_seconds": 1.74918,
+      "median_seconds": 1.64359,
       "runs": [
-        1.73391,
-        1.70193,
-        1.73289,
-        1.70091,
-        1.75444,
-        1.80856,
-        1.75686,
-        1.74918,
-        1.80386
+        1.68982,
+        1.69737,
+        1.6747,
+        1.65387,
+        1.64208,
+        1.64105,
+        1.64359,
+        1.63491,
+        1.63738
       ],
       "outliers": []
     },
     "optimised": {
-      "median_seconds": 0.07771,
+      "median_seconds": 0.07929,
       "runs": [
-        0.07419,
-        0.07589,
-        0.07348,
-        0.07781,
-        0.07937,
-        0.0831,
-        0.07616,
-        0.0792,
-        0.07771
+        0.08395,
+        0.07868,
+        0.08004,
+        0.08137,
+        0.07908,
+        0.07929,
+        0.07896,
+        0.07877,
+        0.07936
       ],
       "outliers": []
     }
   },
-  "speedup": 22.51,
+  "speedup": 20.73,
   "largest_probability_difference": 4.432354483441259e-11,
   "profiles": {
     "reference": {
-      "seconds_under_profiler": 1.7759,
+      "seconds_under_profiler": 1.8443,
       "functions": [
         {
           "function": "model.py:build_rate_problem",
           "calls": 237,
-          "own_seconds": 0.7861,
-          "own_share": 0.443,
-          "cumulative_seconds": 0.847
+          "own_seconds": 0.7982,
+          "own_share": 0.433,
+          "cumulative_seconds": 0.8578
         },
         {
           "function": "model.py:hessian",
           "calls": 1085,
-          "own_seconds": 0.4208,
-          "own_share": 0.237,
-          "cumulative_seconds": 0.4267
+          "own_seconds": 0.4615,
+          "own_share": 0.25,
+          "cumulative_seconds": 0.4682
         },
         {
           "function": "model.py:fit",
           "calls": 237,
-          "own_seconds": 0.1443,
+          "own_seconds": 0.1489,
           "own_share": 0.081,
-          "cumulative_seconds": 1.7134
+          "cumulative_seconds": 1.7824
         },
         {
           "function": "model.py:value",
           "calls": 2170,
-          "own_seconds": 0.059,
-          "own_share": 0.033,
-          "cumulative_seconds": 0.0624
+          "own_seconds": 0.0619,
+          "own_share": 0.034,
+          "cumulative_seconds": 0.0654
         },
         {
           "function": "model.py:gradient",
           "calls": 1322,
-          "own_seconds": 0.0522,
+          "own_seconds": 0.0537,
           "own_share": 0.029,
-          "cumulative_seconds": 0.0522
+          "cumulative_seconds": 0.0537
         },
         {
           "function": "model.py:tau_coefficient",
           "calls": 274326,
-          "own_seconds": 0.0338,
+          "own_seconds": 0.0347,
           "own_share": 0.019,
-          "cumulative_seconds": 0.0338
+          "cumulative_seconds": 0.0347
         },
         {
           "function": "model.py:<genexpr>",
           "calls": 542809,
-          "own_seconds": 0.0298,
-          "own_share": 0.017,
-          "cumulative_seconds": 0.0298
+          "own_seconds": 0.0304,
+          "own_share": 0.016,
+          "cumulative_seconds": 0.0304
         },
         {
           "function": "model.py:derivative",
           "calls": 9717,
-          "own_seconds": 0.027,
+          "own_seconds": 0.0277,
           "own_share": 0.015,
-          "cumulative_seconds": 0.0448
+          "cumulative_seconds": 0.0461
         },
         {
           "function": "<built-in method numpy.array>",
           "calls": 948,
-          "own_seconds": 0.0269,
+          "own_seconds": 0.0272,
           "own_share": 0.015,
-          "cumulative_seconds": 0.0269
+          "cumulative_seconds": 0.0272
         },
         {
           "function": "forecast.py:walk_forward",
           "calls": 1,
-          "own_seconds": 0.0264,
-          "own_share": 0.015,
-          "cumulative_seconds": 1.7765
+          "own_seconds": 0.0247,
+          "own_share": 0.013,
+          "cumulative_seconds": 1.845
         }
       ]
     },
     "optimised": {
-      "seconds_under_profiler": 0.0995,
+      "seconds_under_profiler": 0.1087,
       "functions": [
         {
           "function": "fast.py:evaluate_point",
           "calls": 948,
-          "own_seconds": 0.0147,
-          "own_share": 0.148,
-          "cumulative_seconds": 0.0306
+          "own_seconds": 0.0166,
+          "own_share": 0.153,
+          "cumulative_seconds": 0.0371
         },
         {
           "function": "<method 'reduce' of 'numpy.ufunc' objects>",
-          "calls": 14240,
-          "own_seconds": 0.0122,
-          "own_share": 0.123,
-          "cumulative_seconds": 0.0122
+          "calls": 18032,
+          "own_seconds": 0.0153,
+          "own_share": 0.141,
+          "cumulative_seconds": 0.0153
         },
         {
           "function": "_linalg.py:solve",
           "calls": 711,
-          "own_seconds": 0.0107,
-          "own_share": 0.107,
-          "cumulative_seconds": 0.0147
+          "own_seconds": 0.0109,
+          "own_share": 0.101,
+          "cumulative_seconds": 0.015
         },
         {
           "function": "fast.py:hessian",
           "calls": 711,
-          "own_seconds": 0.0084,
-          "own_share": 0.084,
-          "cumulative_seconds": 0.0174
+          "own_seconds": 0.0086,
+          "own_share": 0.079,
+          "cumulative_seconds": 0.018
         },
         {
           "function": "fast.py:log_rates",
           "calls": 1422,
-          "own_seconds": 0.0073,
-          "own_share": 0.074,
-          "cumulative_seconds": 0.0075
+          "own_seconds": 0.0076,
+          "own_share": 0.07,
+          "cumulative_seconds": 0.0077
         },
         {
           "function": "fast.py:solve_rates",
           "calls": 237,
           "own_seconds": 0.0051,
-          "own_share": 0.051,
-          "cumulative_seconds": 0.0698
+          "own_share": 0.047,
+          "cumulative_seconds": 0.0771
         },
         {
           "function": "fast.py:rho_terms",
           "calls": 237,
-          "own_seconds": 0.0043,
-          "own_share": 0.043,
-          "cumulative_seconds": 0.0091
+          "own_seconds": 0.0046,
+          "own_share": 0.042,
+          "cumulative_seconds": 0.0097
+        },
+        {
+          "function": "<method 'sum' of 'numpy.ndarray' objects>",
+          "calls": 16609,
+          "own_seconds": 0.0044,
+          "own_share": 0.041,
+          "cumulative_seconds": 0.0213
         },
         {
           "function": "fast.py:solve_rho",
           "calls": 237,
-          "own_seconds": 0.004,
-          "own_share": 0.04,
-          "cumulative_seconds": 0.0056
+          "own_seconds": 0.0041,
+          "own_share": 0.038,
+          "cumulative_seconds": 0.0058
         },
         {
           "function": "fast.py:weights",
           "calls": 237,
-          "own_seconds": 0.0037,
-          "own_share": 0.038,
-          "cumulative_seconds": 0.0038
-        },
-        {
-          "function": "fast.py:fast_walk_forward",
-          "calls": 1,
-          "own_seconds": 0.0036,
-          "own_share": 0.036,
-          "cumulative_seconds": 0.1002
+          "own_seconds": 0.004,
+          "own_share": 0.037,
+          "cumulative_seconds": 0.0041
         }
       ]
     }

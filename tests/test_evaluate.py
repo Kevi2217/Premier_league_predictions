@@ -27,6 +27,7 @@ from plpred.evaluate import (
     search,
     tune,
 )
+from plpred.fast import fast_walk_forward
 from plpred.forecast import walk_forward
 from plpred.metrics import calibration, compare_losses, log_loss, market_probabilities
 from plpred.model import InfeasibleSettingsError, Settings
@@ -168,7 +169,7 @@ def test_only_infeasible_settings_errors_are_caught(
         def fail(*_: object) -> None:
             raise error
 
-        monkeypatch.setattr(module, "walk_forward", fail)
+        monkeypatch.setattr(module, "fast_walk_forward", fail)
 
     fail_with(InfeasibleSettingsError("tau"))
     assert score_setting(matches, Settings(240, 3, 0)) is None
@@ -180,11 +181,28 @@ def test_only_infeasible_settings_errors_are_caught(
 def test_score_setting_pools_both_validation_seasons(matches: list[Match]) -> None:
     settings = Settings(240, 3, 0.15)
     losses = []
-    for f in walk_forward(matches, VALIDATION_SEASONS, settings):
+    for f in fast_walk_forward(matches, VALIDATION_SEASONS, settings):
         goals = f.match.home_goals - f.match.away_goals
         losses.append(-log(f.p_home if goals > 0 else f.p_away if goals < 0 else f.p_draw))
     assert len(losses) == 760
     assert score_setting(matches, settings) == pytest.approx(sum(losses) / 760, rel=1e-13)
+
+
+def test_tuning_uses_the_fast_model_and_evaluation_the_reference(
+    monkeypatch: pytest.MonkeyPatch, matches: list[Match], tmp_path: Path
+) -> None:
+    """The frozen results come from the reference, so its forecasts must be kept bit for bit."""
+
+    def refuse(*_: object) -> None:
+        raise AssertionError("the wrong model was used")
+
+    monkeypatch.setattr(module, "parallel_map", serial_map)
+    with monkeypatch.context() as patch:
+        patch.setattr(module, "walk_forward", refuse)
+        assert score_setting(matches, Settings(365, 3, 0.15)) is not None
+    monkeypatch.setattr(module, "fast_walk_forward", refuse)
+    _, forecasts = evaluate(matches, ["2022/23"], CONFIG, tmp_path / "absent.json")
+    assert forecasts == walk_forward(matches, ["2022/23"], Settings(365, 3, 0.15))
 
 
 def test_tune_never_passes_on_a_test_match(

@@ -7,7 +7,9 @@ from typing import Any
 
 import pytest
 
+from plpred import benchmark as benchmark_module
 from plpred import evaluate as evaluate_module
+from plpred import rust_engine
 from plpred.cli import main
 from plpred.data import VALIDATION_SEASONS
 from plpred.forecast import walk_forward
@@ -75,6 +77,8 @@ def project(raw_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> P
     monkeypatch.chdir(root)
     project = Project(root)
     monkeypatch.setattr(evaluate_module, "parallel_map", project.run_map)
+    monkeypatch.setattr(benchmark_module, "parallel_map", project.run_map)
+    monkeypatch.setattr(benchmark_module, "RUNS", 1)
     monkeypatch.setattr(evaluate_module, "HALF_LIVES", (240.0,))
     monkeypatch.setattr(evaluate_module, "RIDGES", (3.0,))
     monkeypatch.setattr(evaluate_module, "PROMOTED_SHIFTS", (0.0, 0.15))
@@ -167,7 +171,7 @@ def test_freeze_needs_the_tuned_winner(
     assert json.loads(project.lock.read_bytes())["settings"]["ridge"] == 3.0
 
 
-@pytest.mark.parametrize("command", ["test", "all"])
+@pytest.mark.parametrize("command", ["test", "benchmark", "all"])
 @pytest.mark.parametrize("state", ["missing", "malformed", "stale", "edited config"])
 def test_locked_commands_refuse_and_compute_nothing(
     project: Project, capsys: pytest.CaptureFixture[str], command: str, state: str
@@ -233,7 +237,25 @@ def test_missing_config_is_a_clean_error(
     project: Project, capsys: pytest.CaptureFixture[str]
 ) -> None:
     (project.root / "config.toml").unlink()
-    for command in ("validation", "freeze", "test", "all"):
+    for command in ("validation", "freeze", "test", "benchmark", "all"):
         assert main([command]) == 1
         assert "cannot load config.toml" in capsys.readouterr().err
     assert project.jobs == 0
+
+
+def test_benchmark_writes_timings(project: Project) -> None:
+    assert main(["freeze"]) == 0
+    assert main(["benchmark"]) == 0
+    report = json.loads((project.results / "benchmark.json").read_bytes())
+    assert report["settings"] == SETTINGS
+    assert "benchmark.json" in project.outputs()
+
+
+def test_benchmark_without_the_engine_is_a_clean_error(
+    project: Project, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(rust_engine, "ENGINE_PATH", project.root / "absent")
+    assert main(["freeze"]) == 0
+    assert main(["benchmark"]) == 1
+    assert "cargo build --release" in capsys.readouterr().err
+    assert "benchmark.json" not in project.outputs()

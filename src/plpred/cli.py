@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import astuple
 from pathlib import Path
 
+from plpred.benchmark import benchmark
 from plpred.config import (
     DEFAULT_CONFIG_PATH,
     DEFAULT_FROZEN_PATH,
@@ -19,11 +20,14 @@ from plpred.config import (
     ConfigError,
     LockError,
     load_config,
+    require_frozen,
     require_unlocked,
     write_frozen,
 )
 from plpred.data import DEFAULT_RAW_DIR, DataError
 from plpred.evaluate import describe_tuning, evaluate, tune
+from plpred.model import Settings
+from plpred.rust_engine import EngineError
 from plpred.validate import load_matches, summarise, validate_raw
 
 DEFAULT_RESULTS_DIR = Path("results")
@@ -128,8 +132,19 @@ def run_test(args: argparse.Namespace) -> int:
     return _evaluate_and_write(args, config, config.test_seasons, "test")
 
 
+def run_benchmark(args: argparse.Namespace) -> int:
+    """Time the Python and Rust versions at the frozen settings, on the validation seasons."""
+    config = load_config(args.config)
+    require_frozen(config, args.frozen)
+    settings = Settings(config.half_life_days, config.ridge, config.promoted_shift)
+    output = args.results_dir / "benchmark.json"
+    write_json(output, benchmark(load_matches(args.raw_dir), settings))
+    print(f"wrote {output}")
+    return 0
+
+
 def run_all(args: argparse.Namespace) -> int:
-    """Reproduce every result. The configuration must already be frozen."""
+    """Reproduce every result except timings. The configuration must already be frozen."""
     config = load_config(args.config)
     require_unlocked(config.test_seasons, config, args.frozen)  # fail before the slow steps
     run_validate_data(args)
@@ -161,16 +176,17 @@ def build_parser() -> argparse.ArgumentParser:
     register("validation", run_validation, "evaluate the configuration on the validation seasons")
     register("freeze", run_freeze, "lock the tuned configuration")
     register("test", run_test, "evaluate the frozen configuration on the test seasons")
-    register("all", run_all, "reproduce every result from the frozen configuration")
+    register("benchmark", run_benchmark, "time the Python and Rust versions")
+    register("all", run_all, "reproduce every result except timings")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run one subcommand; bad data, a bad configuration or a missing lock returns 1."""
+    """Run one subcommand. Bad data or settings, or a missing lock or engine, returns 1."""
     args = build_parser().parse_args(argv)
     handler: Handler = args.handler
     try:
         return handler(args)
-    except (DataError, ConfigError, LockError) as error:
+    except (DataError, ConfigError, LockError, EngineError) as error:
         print(error, file=sys.stderr)
         return 1

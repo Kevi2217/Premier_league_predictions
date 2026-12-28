@@ -19,6 +19,7 @@ import numpy as np
 from plpred.betting import POOLED, simulate
 from plpred.config import Config, require_unlocked
 from plpred.data import BURN_IN_SEASONS, VALIDATION_SEASONS, Match
+from plpred.fast import fast_walk_forward
 from plpred.forecast import Forecast, walk_forward
 from plpred.metrics import (
     AWAY,
@@ -103,9 +104,12 @@ def _probabilities_of(forecasts: Sequence[Forecast]) -> FloatArray:
 
 
 def score_setting(matches: Sequence[Match], settings: Settings) -> float | None:
-    """Return the pooled validation log loss, or None if the settings are infeasible."""
+    """Return the pooled validation log loss, or None if the settings are infeasible.
+
+    Only tuning uses the optimised model. ``evaluate`` keeps the reference.
+    """
     try:
-        forecasts = walk_forward(matches, VALIDATION_SEASONS, settings)
+        forecasts = fast_walk_forward(matches, VALIDATION_SEASONS, settings)
     except InfeasibleSettingsError:
         return None
     outcomes = outcomes_of([forecast.match for forecast in forecasts])
