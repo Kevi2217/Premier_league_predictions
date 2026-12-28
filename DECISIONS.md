@@ -12,3 +12,7 @@
 6. **Exposure to test data before the lock.** The structural check covered every season and printed
    overround ranges plus the first and last row of each file. No test scores or returns were computed.
 7. **Work is on branch `autonomous-build`**, so `main` stays as the user left it. Nothing is pushed.
+8. **Data checks beyond R1.3**, added after the phase 1 review: dates must not go backwards within a
+   file, no team plays twice on one date, odds are finite with an overround between 0 and 0.2, and
+   unexpected or mixed seasons are rejected. All seven files pass.
+9. **`.gitattributes` pins the raw CSVs to CRLF**, so recorded file hashes match on every platform.
