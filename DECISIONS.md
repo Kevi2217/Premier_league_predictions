@@ -16,3 +16,8 @@
    file, no team plays twice on one date, odds are finite with an overround between 0 and 0.2, and
    unexpected or mixed seasons are rejected. All seven files pass.
 9. **`.gitattributes` pins the raw CSVs to CRLF**, so recorded file hashes match on every platform.
+10. **Non-positive tau is an error, never clipped.** If a grid setting triggers it for any validation
+    forecast, `tune` records that setting as infeasible and it cannot be chosen.
+11. **Rho is 0 when no training match has a low score**, since the data then say nothing about it.
+12. **The tuning grid is a constant in code**; `config.toml` holds only the chosen values.
+13. **The Rust engine is started during phase 3**, because it touches no shared files. It is gated in phase 7.
