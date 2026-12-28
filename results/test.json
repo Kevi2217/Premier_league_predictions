@@ -1,0 +1,366 @@
+{
+  "config_sha256": "b79bb1c79b287f645e6d591b8fca29dd82c830432d8499e9b839f7aa6865ea28",
+  "settings": {
+    "half_life_days": 240.0,
+    "ridge": 10.0,
+    "promoted_shift": 0.3,
+    "bet_threshold": 0.05,
+    "bootstrap_resamples": 10000,
+    "seed": 20261228,
+    "burn_in_seasons": [
+      "2020/21",
+      "2021/22"
+    ],
+    "validation_seasons": [
+      "2022/23",
+      "2023/24"
+    ],
+    "test_seasons": [
+      "2024/25",
+      "2025/26"
+    ]
+  },
+  "matches": {
+    "2024/25": 380,
+    "2025/26": 380,
+    "pooled": 760
+  },
+  "scores": {
+    "2024/25": {
+      "model": {
+        "log_loss": 0.9761731551732481,
+        "brier": 0.5821489524810193,
+        "rps": 0.1995500165504496
+      },
+      "frequency": {
+        "log_loss": 1.0799088971803008,
+        "brier": 0.6546296628003299,
+        "rps": 0.2346706851925194
+      },
+      "market": {
+        "log_loss": 0.9667334134817072,
+        "brier": 0.5751877511794847,
+        "rps": 0.1961019725596151
+      }
+    },
+    "2025/26": {
+      "model": {
+        "log_loss": 1.0306942142850424,
+        "brier": 0.6195398091362984,
+        "rps": 0.21004291943864195
+      },
+      "frequency": {
+        "log_loss": 1.0854490413188818,
+        "brier": 0.656779304749501,
+        "rps": 0.228074287084131
+      },
+      "market": {
+        "log_loss": 1.0117668726695337,
+        "brier": 0.6077370146246498,
+        "rps": 0.20449146861486855
+      }
+    },
+    "pooled": {
+      "model": {
+        "log_loss": 1.0034336847291454,
+        "brier": 0.6008443808086589,
+        "rps": 0.2047964679945458
+      },
+      "frequency": {
+        "log_loss": 1.0826789692495913,
+        "brier": 0.6557044837749153,
+        "rps": 0.2313724861383252
+      },
+      "market": {
+        "log_loss": 0.9892501430756205,
+        "brier": 0.5914623829020672,
+        "rps": 0.20029672058724182
+      }
+    }
+  },
+  "log_loss_differences": {
+    "2024/25": {
+      "model_minus_frequency": {
+        "value": -0.10373574200705259,
+        "low": -0.136809242854984,
+        "high": -0.0697279421108582,
+        "undefined_resamples": 0
+      },
+      "model_minus_market": {
+        "value": 0.009439741691540804,
+        "low": -0.00704801640071265,
+        "high": 0.026537231919397927,
+        "undefined_resamples": 0
+      }
+    },
+    "2025/26": {
+      "model_minus_frequency": {
+        "value": -0.054754827033839416,
+        "low": -0.08613699044999795,
+        "high": -0.023370180862751305,
+        "undefined_resamples": 0
+      },
+      "model_minus_market": {
+        "value": 0.01892734161550868,
+        "low": 0.002791370451792775,
+        "high": 0.03464263096583835,
+        "undefined_resamples": 0
+      }
+    },
+    "pooled": {
+      "model_minus_frequency": {
+        "value": -0.079245284520446,
+        "low": -0.10267956307225139,
+        "high": -0.05631273994574917,
+        "undefined_resamples": 0
+      },
+      "model_minus_market": {
+        "value": 0.01418354165352474,
+        "low": 0.0024663444845217214,
+        "high": 0.02581130547900126,
+        "undefined_resamples": 0
+      }
+    }
+  },
+  "calibration": [
+    {
+      "low": 0.0,
+      "high": 0.1,
+      "count": 33,
+      "mean_forecast": 0.07415692248815534,
+      "observed_frequency": 0.06060606060606061
+    },
+    {
+      "low": 0.1,
+      "high": 0.2,
+      "count": 264,
+      "mean_forecast": 0.16202334485782807,
+      "observed_frequency": 0.14015151515151514
+    },
+    {
+      "low": 0.2,
+      "high": 0.3,
+      "count": 952,
+      "mean_forecast": 0.2473497834903555,
+      "observed_frequency": 0.2647058823529412
+    },
+    {
+      "low": 0.3,
+      "high": 0.4,
+      "count": 377,
+      "mean_forecast": 0.34582656696664377,
+      "observed_frequency": 0.35013262599469497
+    },
+    {
+      "low": 0.4,
+      "high": 0.5,
+      "count": 301,
+      "mean_forecast": 0.4476544289141372,
+      "observed_frequency": 0.4019933554817276
+    },
+    {
+      "low": 0.5,
+      "high": 0.6,
+      "count": 187,
+      "mean_forecast": 0.5454954457682117,
+      "observed_frequency": 0.5668449197860963
+    },
+    {
+      "low": 0.6,
+      "high": 0.7,
+      "count": 115,
+      "mean_forecast": 0.6379019974790707,
+      "observed_frequency": 0.591304347826087
+    },
+    {
+      "low": 0.7,
+      "high": 0.8,
+      "count": 40,
+      "mean_forecast": 0.738952192139287,
+      "observed_frequency": 0.8
+    },
+    {
+      "low": 0.8,
+      "high": 0.9,
+      "count": 11,
+      "mean_forecast": 0.8415090935186922,
+      "observed_frequency": 0.9090909090909091
+    },
+    {
+      "low": 0.9,
+      "high": 1.0,
+      "count": 0,
+      "mean_forecast": null,
+      "observed_frequency": null
+    }
+  ],
+  "betting": {
+    "note": "Average closing odds may not have been obtainable, so these returns are indicative.",
+    "strategies": {
+      "model": {
+        "2024/25": {
+          "matches": 380,
+          "bets": 272,
+          "staked": 272.0,
+          "profit": 13.959999999999997,
+          "roi": 0.0513235294117647,
+          "roi_low": -0.20950278480450898,
+          "roi_high": 0.3237097207303974,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.28308823529411764,
+          "mean_odds": 4.98889705882353,
+          "max_drawdown": 26.409999999999997
+        },
+        "2025/26": {
+          "matches": 380,
+          "bets": 255,
+          "staked": 255.0,
+          "profit": -68.76,
+          "roi": -0.2696470588235294,
+          "roi_low": -0.46885852130325817,
+          "roi_high": -0.05274725000000002,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.19215686274509805,
+          "mean_odds": 4.865294117647059,
+          "max_drawdown": 68.76
+        },
+        "pooled": {
+          "matches": 760,
+          "bets": 527,
+          "staked": 527.0,
+          "profit": -54.8,
+          "roi": -0.10398481973434534,
+          "roi_low": -0.27185709615629283,
+          "roi_high": 0.07179115327357374,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.23908918406072105,
+          "mean_odds": 4.929089184060722,
+          "max_drawdown": 84.96000000000001
+        }
+      },
+      "always_home": {
+        "2024/25": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": -65.55,
+          "roi": -0.1725,
+          "roi_low": -0.29400928489242245,
+          "roi_high": -0.04889924334791652,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.40789473684210525,
+          "mean_odds": 2.8015,
+          "max_drawdown": 66.65
+        },
+        "2025/26": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": -32.599999999999994,
+          "roi": -0.08578947368421051,
+          "roi_low": -0.20802182314288895,
+          "roi_high": 0.03567187993940989,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.4263157894736842,
+          "mean_odds": 2.7004210526315786,
+          "max_drawdown": 55.220000000000006
+        },
+        "pooled": {
+          "matches": 760,
+          "bets": 760,
+          "staked": 760.0,
+          "profit": -98.14999999999999,
+          "roi": -0.12914473684210526,
+          "roi_low": -0.21572798092197265,
+          "roi_high": -0.04286411665676372,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.41710526315789476,
+          "mean_odds": 2.7509605263157897,
+          "max_drawdown": 101.61000000000003
+        }
+      },
+      "always_draw": {
+        "2024/25": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": 1.7200000000000095,
+          "roi": 0.004526315789473709,
+          "roi_low": -0.16280628280839896,
+          "roi_high": 0.1803998472520606,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.24473684210526317,
+          "mean_odds": 4.3667105263157895,
+          "max_drawdown": 41.89
+        },
+        "2025/26": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": 19.299999999999997,
+          "roi": 0.050789473684210516,
+          "roi_low": -0.1286631471008203,
+          "roi_high": 0.23545050671029713,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.2736842105263158,
+          "mean_odds": 3.9366578947368422,
+          "max_drawdown": 40.00000000000001
+        },
+        "pooled": {
+          "matches": 760,
+          "bets": 760,
+          "staked": 760.0,
+          "profit": 21.020000000000017,
+          "roi": 0.027657894736842128,
+          "roi_low": -0.09582672862996695,
+          "roi_high": 0.15137033495626606,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.25921052631578945,
+          "mean_odds": 4.151684210526316,
+          "max_drawdown": 72.25
+        }
+      },
+      "always_away": {
+        "2024/25": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": 12.890000000000002,
+          "roi": 0.033921052631578956,
+          "roi_low": -0.16508944530046224,
+          "roi_high": 0.23757053372676915,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.3473684210526316,
+          "mean_odds": 4.522184210526316,
+          "max_drawdown": 34.82
+        },
+        "2025/26": {
+          "matches": 380,
+          "bets": 380,
+          "staked": 380.0,
+          "profit": -43.15999999999999,
+          "roi": -0.11357894736842103,
+          "roi_low": -0.2639314729204114,
+          "roi_high": 0.0455209578278922,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.3,
+          "mean_odds": 3.939131578947369,
+          "max_drawdown": 49.86
+        },
+        "pooled": {
+          "matches": 760,
+          "bets": 760,
+          "staked": 760.0,
+          "profit": -30.26999999999999,
+          "roi": -0.03982894736842104,
+          "roi_low": -0.1653150238137915,
+          "roi_high": 0.09052232400808934,
+          "roi_undefined_resamples": 0,
+          "hit_rate": 0.3236842105263158,
+          "mean_odds": 4.230657894736843,
+          "max_drawdown": 62.519999999999996
+        }
+      }
+    }
+  }
+}
