@@ -71,6 +71,11 @@ Written before any model score or betting result was computed.
   <= 1e-7. Validation data only, as `spec.md` requires.
 - R8.3 Benchmark median of repeated runs, single-threaded both sides. No speed target; report as found.
 
+## R10 Prediction command (requested by the user after the test run)
+- R10.1 `predict HOME AWAY [--date]` forecasts one fixture with the frozen settings and reference model,
+  from strictly earlier matches. This is the one exception to R1.2: it also trains on 2026/27.
+- R10.2 It prints to the terminal only, and never scores or bets on 2026/27 matches.
+
 ## R9 README
 - Purpose, data, method, how to reproduce, validation and test results against baselines, betting
   result, benchmark, limitations. Every number must match a file in `results/`.

@@ -10,6 +10,7 @@ import json
 import sys
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import astuple
+from datetime import date
 from pathlib import Path
 
 from plpred.benchmark import benchmark
@@ -27,6 +28,7 @@ from plpred.config import (
 from plpred.data import DEFAULT_RAW_DIR, DataError
 from plpred.evaluate import describe_tuning, evaluate, tune
 from plpred.model import Settings
+from plpred.predict import PredictionError, describe, load_all_matches, predict
 from plpred.rust_engine import EngineError
 from plpred.validate import load_matches, summarise, validate_raw
 
@@ -132,6 +134,16 @@ def run_test(args: argparse.Namespace) -> int:
     return _evaluate_and_write(args, config, config.test_seasons, "test")
 
 
+def run_predict(args: argparse.Namespace) -> int:
+    """Print the forecast of one fixture at the frozen settings. Nothing is written."""
+    config = load_config(args.config)
+    require_frozen(config, args.frozen)
+    settings = Settings(config.half_life_days, config.ridge, config.promoted_shift)
+    matches = load_all_matches(args.raw_dir)
+    print(describe(predict(matches, args.home, args.away, args.date or date.today(), settings)))
+    return 0
+
+
 def run_benchmark(args: argparse.Namespace) -> int:
     """Time the Python and Rust versions at the frozen settings, on the validation seasons."""
     config = load_config(args.config)
@@ -154,6 +166,13 @@ def run_all(args: argparse.Namespace) -> int:
     return run_test(args)
 
 
+def _iso_date(text: str) -> date:
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a YYYY-MM-DD date") from None
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the parser with every subcommand registered."""
     common = argparse.ArgumentParser(add_help=False)
@@ -165,11 +184,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="plpred", description="Premier League forecasts")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    def register(name: str, handler: Handler, description: str) -> None:
+    def register(name: str, handler: Handler, description: str) -> argparse.ArgumentParser:
         command = commands.add_parser(
             name, parents=[common], help=description, description=description
         )
         command.set_defaults(handler=handler)
+        return command
 
     register("validate-data", run_validate_data, "check the raw data files")
     register("tune", run_tune, "choose the model settings on the validation seasons")
@@ -178,15 +198,20 @@ def build_parser() -> argparse.ArgumentParser:
     register("test", run_test, "evaluate the frozen configuration on the test seasons")
     register("benchmark", run_benchmark, "time the Python and Rust versions")
     register("all", run_all, "reproduce every result except timings")
+
+    single = register("predict", run_predict, "forecast one fixture")
+    single.add_argument("home", help="home club, for example Arsenal")
+    single.add_argument("away", help='away club, for example "Man United"')
+    single.add_argument("--date", type=_iso_date, help="match date, YYYY-MM-DD (default: today)")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run one subcommand. Bad data or settings, or a missing lock or engine, returns 1."""
+    """Run one subcommand. Bad input, or a missing lock or engine, returns 1."""
     args = build_parser().parse_args(argv)
     handler: Handler = args.handler
     try:
         return handler(args)
-    except (DataError, ConfigError, LockError, EngineError) as error:
+    except (DataError, ConfigError, LockError, EngineError, PredictionError) as error:
         print(error, file=sys.stderr)
         return 1

@@ -14,7 +14,7 @@ VALIDATION_SEASONS = ("2022/23", "2023/24")
 TEST_SEASONS = ("2024/25", "2025/26")
 MODEL_SEASONS = BURN_IN_SEASONS + VALIDATION_SEASONS + TEST_SEASONS
 PARTIAL_SEASON = "2026/27"
-"""In progress: checked row by row, never modelled."""
+"""In progress: checked row by row, and used only by ``predict``."""
 
 DEFAULT_RAW_DIR = Path("data/raw")
 

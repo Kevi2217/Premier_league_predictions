@@ -27,7 +27,7 @@ files use the football-data.co.uk column format.
 | 2023/24 | 380 | 2023-08-11 | 2024-05-19 | Validation |
 | 2024/25 | 380 | 2024-08-16 | 2025-05-25 | Test |
 | 2025/26 | 380 | 2025-08-15 | 2026-05-24 | Test |
-| 2026/27 | 160 | 2026-08-21 | 2026-12-21 | Checked only: season in progress |
+| 2026/27 | 160 | 2026-08-21 | 2026-12-21 | In progress: used only by `predict`, never scored |
 
 Seasons are identified from match dates, not file names. Before use, the files are checked for
 missing or duplicate matches, scores that disagree with the recorded result, bad dates and
@@ -204,6 +204,26 @@ times on one thread of an AMD Ryzen 7 8845HS under Windows.
 The figures are in `results/benchmark.json`, and the profile that guided the optimisation is in
 `results/profile.json`.
 
+## Predicting a match
+
+After the installation steps in the next section:
+
+```
+python -m plpred predict Arsenal "Man United" --date 2027-01-02
+```
+
+The home club comes first. The command prints the probability of each result, the odds that would be
+fair at that probability, the expected goals and the most likely score. Without `--date` it uses
+today. The two clubs need not have a real fixture on that date.
+
+- **Club names** are those in the data, such as `Man City` and `Nott'm Forest`; upper and lower case
+  do not matter. A name that is not found prints the list of clubs.
+- **Newer results** come from the season's CSV file in `data/raw/`. Replace that file with a newer
+  download to update the forecasts. The last line of the output shows the latest result used.
+- **New seasons:** 2027/28 and later need a code change, because the list of seasons is fixed.
+- **Accuracy:** these are the same frozen settings as in the test, so the same caution applies: the
+  bookmakers' odds were better forecasts.
+
 ## Reproducing the results
 
 You need Python 3.12 or later. The tests and the benchmark also need Rust 1.85 or later. Run everything from the
@@ -227,6 +247,7 @@ it reproduces the frozen result, apart from possible rounding differences on oth
 | `python -m plpred validation` | Evaluate the validation seasons |
 | `python -m plpred freeze` | Lock the tuned settings |
 | `python -m plpred test` | Evaluate the test seasons, if the lock matches |
+| `python -m plpred predict HOME AWAY` | Forecast one match. Not part of `all` |
 | `python -m plpred benchmark` | Time the three versions. Needs the Rust build; not part of `all` |
 
 To run the checks, build the Rust program first, because the tests compare it with Python:

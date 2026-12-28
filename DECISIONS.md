@@ -42,3 +42,5 @@
     1e-12; the winner and the frozen settings are the same.
 22. **Phases 5 to 7 share one commit.** The README, optimised Python, Rust engine and benchmark were
     built in overlapping steps and refer to each other, so separate commits would not each have worked.
+23. **`predict` trains on 2026/27 results**, unlike everything else, because a forecast of an upcoming
+    match needs current form. It never scores that season, and the model and settings are unchanged.

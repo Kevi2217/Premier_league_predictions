@@ -12,3 +12,5 @@
 
 **All phases complete (2026-12-28).** In a fresh clone, the README steps passed every test and linter,
 and `python -m plpred all` regenerated all seven of its result files byte for byte.
+
+**Added afterwards:** the `predict` command, at the user's request (R10, decision 23).
