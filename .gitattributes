@@ -1,0 +1,2 @@
+data/raw/*.csv text eol=crlf
+results/** text eol=lf

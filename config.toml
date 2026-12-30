@@ -1,0 +1,13 @@
+# Model settings: the winner in results/tuning.json, chosen on the validation seasons only.
+half_life_days = 240.0
+ridge = 10.0
+promoted_shift = 0.3
+
+# Fixed in REQUIREMENTS.md before any result was computed.
+bet_threshold = 0.05
+bootstrap_resamples = 10000
+seed = 20261228
+
+burn_in_seasons = ["2020/21", "2021/22"]
+validation_seasons = ["2022/23", "2023/24"]
+test_seasons = ["2024/25", "2025/26"]

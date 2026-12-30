@@ -1,0 +1,15 @@
+[package]
+name = "plpred-engine"
+version = "0.1.0"
+edition = "2024"
+description = "Walk-forward Dixon-Coles forecasts from a neutral text file"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1

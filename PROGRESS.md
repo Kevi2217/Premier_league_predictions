@@ -1,34 +1,16 @@
 # Progress
 
-**Status: blocked before phase 1.** `spec.md` contains only the AUTONOMOUS WORKFLOW
-section. The project requirements it refers to ("any instruction above") are missing
-from the file and from git history.
-
 | Phase | Status |
 |---|---|
-| 1. Validate data | Preliminary manager check only; no code, tests or review yet |
-| 2. Data loading, Python model, tests | Blocked: model not specified |
-| 3. Validation-period evaluation | Blocked: split and metrics not specified |
-| 4. Final test and betting simulation | Blocked: test period and betting rules not specified |
-| 5. README | Not started |
-| 6. Profile and optimise Python | Not started |
-| 7. Rust engine, agreement tests, benchmark | Blocked: scope and tolerance not specified |
+| 1. Validate data | Done. Reviewed; 5 defects and 2 gaps fixed. 98 tests |
+| 2. Data loading, Python model, tests | Done. Independent reimplementation agreed to 6e-10; 2 test gaps closed |
+| 3. Validation-period evaluation | Done. Reviewer recomputed 99 metrics from raw CSVs, all within 1e-10. Settings chosen |
+| 4. Final test and betting simulation | Done. Run once after the lock; independently recomputed, no mismatch |
+| 5. README | Done. Every number checked against `results/` by script |
+| 6. Profile and optimise Python | Done. 21x faster, within 5e-11 of the reference |
+| 7. Rust engine, agreement tests, benchmark | Done. 116x faster than the reference, within 5e-11 at the chosen settings |
 
-## Preliminary data check (2026-12-28)
+**All phases complete (2026-12-28).** In a fresh clone, the README steps passed every test and linter,
+and `python -m plpred all` regenerated all seven of its result files byte for byte.
 
-Ad hoc read-only check. No model scores or betting results were computed.
-
-| File in `data/raw/` | Season | Matches |
-|---|---|---|
-| `E0 (6).csv` | 2020/21 | 380 |
-| `E0 (5).csv` | 2021/22 | 380 |
-| `E0 (4).csv` | 2022/23 | 380 |
-| `E0 (3).csv` | 2023/24 | 380 |
-| `E0 (2).csv` | 2024/25 | 380 |
-| `E0 (1).csv` | 2025/26 | 380 |
-| `E0.csv` | 2026/27, partial, to 2026-12-21 | 160 |
-
-- All files: 20 teams, no duplicate fixtures, results agree with goals, rows in date order.
-- Every match has average closing odds (`AvgCH`, `AvgCD`, `AvgCA`) above 1.
-- The six full seasons have 19 home and 19 away games per team.
-- The stop condition on missing, duplicated or odds-less seasons is not triggered.
+**Added afterwards:** the `predict` command, at the user's request (R10, decision 23).
